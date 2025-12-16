@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dairə göstər və sil</title>
+</head>
+
+<body>
+
+    <h1>AMG ML</h1>
+
+    <button onclick="goster()">Ali</button>
+    <button onclick="goster()">Murad J</button>
+    <button onclick="goster()">Gunesh</button>
+    <button onclick="goster()">Murad S</button>
+    <button onclick="goster()">Leman</button>
+    <button onclick="goster()">Tural</button>
+
+    <br><br>
+
+    <button onclick="sil()">Son dairəni sil</button>
+
+    <script>
+        function goster() {
+            const div = document.createElement('div');
+
+            const renkler = ['red', 'blue', 'green', 'orange', 'purple', 'pink'];
+            const randomRenk = renkler[Math.floor(Math.random() * renkler.length)];
+
+            div.style.height = '50px';
+            div.style.width = '50px';
+            div.style.borderRadius = '50%';
+            div.style.backgroundColor = randomRenk;
+            div.style.display = 'inline-block';
+            div.style.margin = '10px';
+
+            div.className = 'daire';
+
+            document.body.append(div);
+        }
+
+        function sil() {
+            const daireler = document.querySelectorAll('.daire');
+            const sonDaire = daireler[daireler.length - 1];
+
+            if (sonDaire) {
+                sonDaire.remove();
+            }
+        }
+    </script>
+
+</body>
+</html>
